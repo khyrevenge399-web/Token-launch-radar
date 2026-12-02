@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — Pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip-link" href="#board-title">Skip to the ranked board</a>
+
+<header class="masthead">
+  <p class="kicker">MAKE.FUN BOUNTY &middot; TOKEN-RADAR-01 &middot; MODEL <span id="model-ver">RADAR-2</span></p>
+  <h1>TOKEN RADAR</h1>
+  <p class="tagline">Pre-token protocols ranked by implied launch value</p>
+  <p class="meta" id="snapshot-line">Snapshot loading&hellip;</p>
+  <p class="honest">Implied values are this entry&rsquo;s model claim from the sealed snapshot, not a prediction that a token will launch.</p>
+</header>
+
+<main>
+  <section class="panel" id="model" aria-labelledby="model-title">
+    <h2 id="model-title">How the ranking works</h2>
+    <p>Every pre-token protocol gets one number, its <strong>implied launch value</strong>:</p>
+    <p class="formula">implied&nbsp;=&nbsp;predicted&nbsp;market&nbsp;cap&nbsp;&times;&nbsp;launch&nbsp;odds&nbsp;&times;&nbsp;growth&nbsp;&times;&nbsp;maturity</p>
+    <ul class="model-points">
+      <li><strong>Predicted market cap</strong> comes from a log&ndash;log size curve fitted on 128 live-token comparables: log10(cap) = <span id="size-intercept">&hellip;</span> + <span id="size-slope">&hellip;</span> &times; log10(TVL), plus a per-category adjustment.</li>
+      <li><strong>Launch odds</strong> come from a logistic fit on protocol age, size and recent growth.</li>
+      <li><strong>Growth</strong> is the 7-day TVL change, weighted and clamped so one hot week cannot dominate the ranking.</li>
+      <li><strong>Maturity</strong> rises with protocol age and then saturates: older protocols that still have no token score higher.</li>
+    </ul>
+    <p class="validation" id="validation-line">Validation loading&hellip;</p>
+  </section>
+
+  <section class="panel" id="controls" aria-labelledby="controls-title">
+    <h2 id="controls-title">Filter the board</h2>
+    <div class="filters">
+      <div class="field">
+        <label for="q">Search</label>
+        <input id="q" type="search" placeholder="Name or slug" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="cat">Category</label>
+        <select id="cat"><option value="">All categories</option></select>
+      </div>
+      <div class="field">
+        <label for="chain">Chain</label>
+        <select id="chain"><option value="">All chains</option></select>
+      </div>
+      <div class="field check">
+        <input id="watchlist" type="checkbox">
+        <label for="watchlist">Watchlist only</label>
+      </div>
+      <div class="field">
+        <label for="min-tvl">Min TVL (USD)</label>
+        <input id="min-tvl" type="number" min="0" step="1000" placeholder="0">
+      </div>
+      <div class="field">
+        <button id="reset" type="button">Reset filters</button>
+      </div>
+    </div>
+    <p class="count" id="row-count" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" id="board-section" aria-labelledby="board-title">
+    <h2 id="board-title">Ranked board</h2>
+    <p class="hint">Click a column header to sort. Click a row (or press Enter on it) for the full model breakdown and farm steps.</p>
+    <div class="table-wrap">
+      <table id="board">
+        <thead>
+          <tr>
+            <th scope="col" data-sort="rank"><button type="button" data-sort="rank">Rank</button></th>
+            <th scope="col">Protocol</th>
+            <th scope="col">Category</th>
+            <th scope="col">Chains</th>
+            <th scope="col" data-sort="tvl_usd"><button type="button" data-sort="tvl_usd">TVL</button></th>
+            <th scope="col" data-sort="change_7d"><button type="button" data-sort="change_7d">7d</button></th>
+            <th scope="col" data-sort="age_days"><button type="button" data-sort="age_days">Age</button></th>
+            <th scope="col" data-sort="implied_value_usd"><button type="button" data-sort="implied_value_usd">Implied value</button></th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="board-empty" hidden>No protocols match these filters.</p>
+  </section>
+
+  <section class="panel" id="detail-section" aria-labelledby="detail-title" hidden>
+    <p><a class="back" href="#/">&larr; Back to board</a></p>
+    <div id="detail-body"></div>
+  </section>
+
+  <section class="panel" id="live-section" aria-labelledby="live-title">
+    <h2 id="live-title">Already trading &mdash; not ranked</h2>
+    <p>These protocols already have a token, so they are comparables, not candidates. They never appear on the ranked board.</p>
+    <div class="table-wrap">
+      <table id="live-table">
+        <thead>
+          <tr>
+            <th scope="col">Protocol</th>
+            <th scope="col">Category</th>
+            <th scope="col">Chains</th>
+            <th scope="col">TVL</th>
+            <th scope="col">Market cap</th>
+            <th scope="col">Mcap / TVL</th>
+            <th scope="col">7d</th>
+          </tr>
+        </thead>
+        <tbody id="live-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Token Radar &middot; model <span id="model-ver-2">radar-2</span> &middot; figures from the sealed snapshot in data.js &middot; no network calls, no tracking.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

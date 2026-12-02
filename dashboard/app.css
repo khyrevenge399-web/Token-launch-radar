@@ -1,0 +1,280 @@
+/* TOKEN RADAR — dark terminal theme.
+   Near-black background, one accent (terminal green), monospace numerals,
+   generous spacing. No external assets of any kind. */
+
+:root {
+  --bg: #0a0c0a;
+  --panel: #101310;
+  --panel-2: #151a15;
+  --line: #263026;
+  --text: #d8ded8;
+  --muted: #93a193;
+  --accent: #4ade80;
+  --accent-ink: #06130a;
+  --row-hover: #182016;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+a { color: var(--accent); }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip link: hidden until keyboard focus. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 10;
+}
+.skip-link:focus { top: 1rem; }
+
+.masthead {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.kicker {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.6rem;
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.tagline {
+  margin: 0.5rem 0 0;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.meta {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.honest {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--panel);
+  font-size: 0.92rem;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+}
+
+.panel {
+  margin-top: 2rem;
+  padding: 1.5rem 1.5rem 1.75rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+h2::before {
+  content: "> ";
+  color: var(--accent);
+}
+
+p { margin: 0.5rem 0; }
+
+.formula {
+  padding: 0.9rem 1rem;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 1rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.model-points { margin: 0.75rem 0; padding-left: 1.25rem; }
+.model-points li { margin: 0.45rem 0; }
+.model-points li::marker { color: var(--accent); }
+
+.validation {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.validation strong { color: var(--text); }
+
+/* Filters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: end;
+}
+
+.field { display: flex; flex-direction: column; gap: 0.35rem; }
+.field.check { flex-direction: row; align-items: center; gap: 0.5rem; padding-bottom: 0.45rem; }
+
+label { font-size: 0.85rem; color: var(--muted); }
+
+input[type="search"],
+input[type="number"],
+select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  font-size: 0.95rem;
+  min-width: 11rem;
+}
+input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+}
+
+button {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 0.55rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); color: var(--accent); }
+
+.count { margin-top: 1.25rem; color: var(--muted); font-size: 0.92rem; }
+.hint { color: var(--muted); font-size: 0.92rem; }
+.empty { color: var(--muted); padding: 1rem 0; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th, td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  white-space: nowrap;
+}
+th { color: var(--muted); font-weight: 700; }
+td.num, th.num { text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover, tbody tr:focus-visible { background: var(--row-hover); }
+tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+#live-table tbody tr { cursor: default; }
+
+th button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+th button:hover { color: var(--accent); }
+th button.sorted { color: var(--accent); }
+
+.slug { color: var(--muted); font-size: 0.82rem; }
+.badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pos { color: var(--accent); }
+.neg { color: var(--muted); }
+.strong { font-weight: 700; color: var(--text); }
+
+/* Detail view */
+.back { display: inline-block; margin-bottom: 0.5rem; }
+#detail-body h2 { font-size: 1.5rem; text-transform: none; letter-spacing: 0; }
+#detail-body h2::before { content: ""; }
+#detail-body h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#detail-body h3::before { content: "> "; color: var(--accent); }
+
+.kv { width: 100%; }
+.kv th, .kv td { white-space: normal; }
+.kv th { width: 16rem; }
+.kv td.num { text-align: left; }
+
+.steps { padding-left: 1.5rem; }
+.steps li { margin: 0.6rem 0; padding-left: 0.25rem; }
+.steps li::marker { color: var(--accent); font-weight: 700; }
+
+.foot {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem 2.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  h1 { font-size: 1.9rem; }
+  .panel { padding: 1.1rem; }
+  input[type="search"], input[type="number"], select { min-width: 0; width: 100%; }
+  .field { flex: 1 1 100%; }
+  .kv th { width: 9rem; }
+}
